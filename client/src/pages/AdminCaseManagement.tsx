@@ -6,6 +6,7 @@
  * approve, or reject with a reason — all from within the preview modal.
  */
 
+import { BrandVideoPlayer } from "@/components/BrandVideoPlayer";
 import { useState, useMemo } from "react";
 import { useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
@@ -194,7 +195,7 @@ function CasePreviewModal({
                   </p>
                   <div className="relative bg-black rounded-xl overflow-hidden" style={{ minHeight: 220 }}>
                     {media[mediaIdx]?.type === "video" ? (
-                      <video
+                      <BrandVideoPlayer
                         src={media[mediaIdx].url}
                         controls
                         className="w-full max-h-72 object-contain"

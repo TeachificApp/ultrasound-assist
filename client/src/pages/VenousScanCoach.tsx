@@ -4,6 +4,7 @@
   Brand: Teal #189aa1, Aqua #4ad9e0
   Fonts: Merriweather headings, Open Sans body
 */
+import { BrandVideoPlayer } from "@/components/BrandVideoPlayer";
 import { useState, useMemo } from "react";
 import { Link } from "wouter";
 import Layout from "@/components/Layout";
@@ -242,7 +243,7 @@ export default function VenousScanCoach() {
                   {gallery.length === 1 ? (
                     <div className="rounded-xl overflow-hidden border border-[#189aa130] bg-gray-950 relative">
                       {/\.(mp4|webm|ogv|mov)$/i.test(gallery[0].url) ? (
-                        <video src={gallery[0].url} controls className="w-full max-h-96 object-contain" />
+                        <BrandVideoPlayer src={gallery[0].url} controls className="w-full max-h-96 object-contain" />
                       ) : (
                         <img src={gallery[0].url} alt={gallery[0].caption ?? "Clinical image"} className="w-full max-h-96 object-contain" />
                       )}

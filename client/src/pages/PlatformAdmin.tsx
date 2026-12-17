@@ -8,6 +8,7 @@
   - Stats overview
 */
 
+import { VideoPlayerColorPanel } from "@/components/SiteVideoColor";
 import { useState, useRef, useEffect } from "react";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
@@ -1124,6 +1125,7 @@ export default function PlatformAdmin() {
 
         {/* Sidebar Learn Links */}
         <MenuLinksPanel />
+        <VideoPlayerColorPanel />
 
         {/* Add User by Email */}
         <AddUserByEmailPanel onSuccess={() => refetchUsers()} isPlatformAdminOrOwner={isPlatformAdminOrOwner} />

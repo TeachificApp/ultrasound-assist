@@ -5,6 +5,7 @@
  * teaching points, diagnosis, and submitter info.
  */
 
+import { BrandVideoPlayer } from "@/components/BrandVideoPlayer";
 import { useState, useMemo } from "react";
 import { useParams, Link } from "wouter";
 import { trpc } from "@/lib/trpc";
@@ -291,7 +292,7 @@ export default function CaseDetail() {
               <Card className="border-0 shadow-sm overflow-hidden">
                 <div className="bg-black relative">
                   {currentMedia?.type === "video" ? (
-                    <video
+                    <BrandVideoPlayer
                       src={currentMedia.url}
                       controls
                       controlsList="nodownload"
