@@ -1,3 +1,4 @@
+import { videoPlayerRouter } from "./videoPlayerRouter";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { COOKIE_NAME, DEMO_COOKIE_NAME, TWO_HOURS_MS } from "@shared/const";
@@ -142,6 +143,7 @@ import {
 } from "./db";
 
 export const appRouter = router({
+  videoPlayer: videoPlayerRouter,
   system: systemRouter,
 
   auth: router({

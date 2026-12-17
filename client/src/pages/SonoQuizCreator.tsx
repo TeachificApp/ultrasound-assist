@@ -5,6 +5,7 @@
  * Route: /admin/sonoquiz
  */
 
+import { BrandVideoPlayer } from "@/components/BrandVideoPlayer";
 import { useState, useRef } from "react";
 import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/_core/hooks/useAuth";
@@ -629,7 +630,7 @@ export default function SonoQuizCreator() {
                   {questionForm.mediaUrl && (
                     <div className="relative rounded-lg overflow-hidden bg-slate-800 max-h-40">
                       {questionForm.mediaType === "video" ? (
-                        <video src={questionForm.mediaUrl} className="w-full max-h-40 object-contain" controls />
+                        <BrandVideoPlayer src={questionForm.mediaUrl} className="w-full max-h-40 object-contain" controls />
                       ) : (
                         <img src={questionForm.mediaUrl} alt="Preview" className="w-full max-h-40 object-contain" />
                       )}

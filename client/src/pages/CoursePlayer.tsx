@@ -3,6 +3,7 @@
  * Enrolled learner's course player — lesson viewer, quiz runner, progress tracking.
  * Route: /learn/:slug/player
  */
+import { BrandVideoPlayer } from "@/components/BrandVideoPlayer";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useParams, useLocation, useSearch } from "wouter";
 import { trpc } from "@/lib/trpc";
@@ -615,7 +616,7 @@ export default function CoursePlayer() {
               {lessonData.type === "video" && lessonData.content && (
                 <div className="mb-6">
                   <div className="aspect-video bg-black rounded-xl overflow-hidden">
-                    <video
+                    <BrandVideoPlayer wrapperClassName="h-full w-full"
                       ref={videoRef}
                       src={lessonData.content}
                       controls
@@ -633,7 +634,7 @@ export default function CoursePlayer() {
                 <div className="mb-6 space-y-4">
                   {lessonData.content && (
                     <div className="aspect-video bg-black rounded-xl overflow-hidden">
-                      <video
+                      <BrandVideoPlayer wrapperClassName="h-full w-full"
                         ref={videoRef}
                         src={lessonData.content}
                         controls

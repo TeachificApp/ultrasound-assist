@@ -7,6 +7,7 @@
  *  - Generate the daily set for today (or a specific date)
  */
 
+import { BrandVideoPlayer } from "@/components/BrandVideoPlayer";
 import React, { useState, useCallback } from "react";
 import {
   DndContext,
@@ -251,7 +252,7 @@ function QuestionPreviewModal({ challengeId, challengeQuestionIds, challengeTitl
             {/* Image / video */}
             {q.imageUrl && (
               isVideoUrl(q.imageUrl) ? (
-                <video src={q.imageUrl} controls controlsList="nodownload" className="w-full rounded-lg max-h-48 bg-black mb-4" />
+                <BrandVideoPlayer src={q.imageUrl} controls controlsList="nodownload" className="w-full rounded-lg max-h-48 bg-black mb-4" />
               ) : (
                 <img src={q.imageUrl} alt="Question image" className="w-full rounded-lg object-cover max-h-48 mb-4" />
               )

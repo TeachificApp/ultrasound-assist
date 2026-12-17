@@ -13,6 +13,7 @@
  *  - Allows the parent to pass an existing `value` URL and clear it.
  */
 
+import { BrandVideoPlayer } from "@/components/BrandVideoPlayer";
 import { useEffect, useRef, useState } from "react";
 import { ImageIcon, Loader2, X, UploadCloud } from "lucide-react";
 import { toast } from "sonner";
@@ -187,7 +188,7 @@ export function MediaDropzone({
         ) : value ? (
           <div className="relative">
             {isVideoUrl(value) ? (
-              <video
+              <BrandVideoPlayer
                 src={value}
                 controls
                 controlsList="nodownload"
